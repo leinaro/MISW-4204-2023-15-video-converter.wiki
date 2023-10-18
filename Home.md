@@ -45,13 +45,9 @@ Git flow
 | R14 Fechas de entrega| Colaboración | EL 40% de la tareas asignadas deben estar completas para el miercoles de cada semana | 
 
 
-# Inception
+# Entregas
 
-* [Inception](https://github.com/leinaro/MISW-4203-2023-15-Vinilos/wiki/Inception)
-  - La wiki del repositorio tiene definidas las secciones para cada sprint.
-  - La wiki tiene la descripción del backlog de producto, puntos de historia de usuario, listado de tareas, diseño de UX/UI.
-  - La wiki incluye la franja de reunión que el equipo tendrá los lunes y las reglas de trabajo definidas por el equipo. 
-  - El tablero tiene todas las tareas de implementación de las 8 historias de usuario y, estas tareas, están asignadas a las iteraciones (milestones) y a los miembros del equipo.    
-  - El tablero tiene (mínimo) las columnas solicitadas. 
-  - El diseño de UI incluye las ventanas, componentes gráficos y transiciones que soportan las 8 historias de usuario a implementar.
+* [Entrega 1]()
+  - Requisitos de desarrollo y despliegue.
+  - Plan de pruebas de carga.
 
