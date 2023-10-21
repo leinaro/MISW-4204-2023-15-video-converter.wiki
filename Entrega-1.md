@@ -7,10 +7,10 @@
 Este diagrama de contexto presenta un sistema único y un actor que interactúa con él. No hay interacciones del sistema con otros sistemas externos en este contexto particular.
 
 **Diagrama de componentes**
-[Diagrama de componentes](https://lucid.app/lucidchart/42325087-095f-4377-9fd7-2446953c61c0/edit?viewport_loc=93%2C-166%2C2219%2C996%2C0_0&invitationId=inv_31a21ccb-1ead-4354-8071-5f57c5a6f5ab)
+![Diagrama Componentes](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/f1a7755c-fc88-43ba-829c-2f606f08efe7)
 
-<img width="1344" alt="Screenshot 2023-10-21 at 11 50 52 AM" src="https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/8811999/af3338b3-4f8c-4d72-a11b-3b96ae100b44">
-
+**Diagrama de concurrencia**
+![Diagrama Concurrencia](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/883ab658-f8a2-4b21-85d2-a2bede83a35c)
 
 **Diagrama de despligue**
 [Diagrama de despliegue](https://lucid.app/lucidchart/77bbbb3e-dd2b-47c2-abea-309526c31196/edit?invitationId=inv_4b126c42-0f00-4389-aa09-f047c77457b7&referringApp=slack&page=0_0#)
