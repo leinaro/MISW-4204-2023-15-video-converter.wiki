@@ -1,4 +1,4 @@
-# Requisitos de desarrollo y despliegue
+# Requisitos de desarrollo y despliegue (Arquitectura)
 **Vista de contexto Modelo de contexto**
 
 [Diagrama de contexto](https://lucid.app/lucidchart/dce21455-b87c-4022-af1e-5f4551f8547c/edit?invitationId=inv_a45ff68e-5f5e-4b0e-9c64-572bee4b65e9&referringApp=slack&page=0_0#)
