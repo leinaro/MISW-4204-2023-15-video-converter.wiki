@@ -68,6 +68,7 @@ Evaluar el rendimiento de la aplicación de conversión de formatos de video (MP
 
 
 **Punto de sensibilidad​**
+
 El punto de sensibilidad será el componente worker_converter que estará tomando todos los archivos de la cola de mensajeria, los convertira al formato seleccionado y los guardará en la base de datos, de manera que este sera nuestra cuello de botella.
 
 **Escenarios de prueba**
