@@ -1,8 +1,19 @@
 # Requisitos de desarrollo y despliegue
+**Diagrama de contexto**
+https://lucid.app/lucidchart/dce21455-b87c-4022-af1e-5f4551f8547c/edit?invitationId=inv_a45ff68e-5f5e-4b0e-9c64-572bee4b65e9&referringApp=slack&page=0_0#
+<img width="669" alt="Screenshot 2023-10-21 at 10 38 04 AM" src="https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/8811999/5193a8aa-b328-4dc9-8d37-fd7446db17dd">
+Este diagrama de contexto presenta un sistema único y un actor que interactúa con él. No hay interacciones del sistema con otros sistemas externos en este contexto particular.
+
+**Diagrama de componentes**
+
+**Diagrama de despligue**
+https://lucid.app/lucidchart/77bbbb3e-dd2b-47c2-abea-309526c31196/edit?invitationId=inv_4b126c42-0f00-4389-aa09-f047c77457b7&referringApp=slack&page=0_0#
+
+**Diagrama de información**
 
 # Analisis de capacidad
-## Plan de análisis de capacidad
-**Objetivos**
+**Plan de análisis de capacidad**
+_**Objetivos**_
 * Determinar el limite de conversiones por minuto que el sistema puede manejar sin degrarse en diferentes infraestructuras. 
 * Determinar el número de conversiones por minuto que el sistema puede manejar en estado normal en diferentes infraestructuras.
 * Determinar el número de conversiones por minuto que el sistema puede manejar en estado degradado en diferentes infraestructuras.
