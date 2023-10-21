@@ -1,31 +1,44 @@
 # Requisitos de desarrollo y despliegue
 **Diagrama de contexto**
-https://lucid.app/lucidchart/dce21455-b87c-4022-af1e-5f4551f8547c/edit?invitationId=inv_a45ff68e-5f5e-4b0e-9c64-572bee4b65e9&referringApp=slack&page=0_0#
+[Diagrama de contexto](https://lucid.app/lucidchart/dce21455-b87c-4022-af1e-5f4551f8547c/edit?invitationId=inv_a45ff68e-5f5e-4b0e-9c64-572bee4b65e9&referringApp=slack&page=0_0#)
+
 <img width="669" alt="Screenshot 2023-10-21 at 10 38 04 AM" src="https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/8811999/5193a8aa-b328-4dc9-8d37-fd7446db17dd">
+
 Este diagrama de contexto presenta un sistema único y un actor que interactúa con él. No hay interacciones del sistema con otros sistemas externos en este contexto particular.
 
 **Diagrama de componentes**
+[Diagrama de componentes](https://lucid.app/lucidchart/42325087-095f-4377-9fd7-2446953c61c0/edit?viewport_loc=93%2C-166%2C2219%2C996%2C0_0&invitationId=inv_31a21ccb-1ead-4354-8071-5f57c5a6f5ab)
+
+<img width="1344" alt="Screenshot 2023-10-21 at 11 50 52 AM" src="https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/8811999/af3338b3-4f8c-4d72-a11b-3b96ae100b44">
+
 
 **Diagrama de despligue**
-https://lucid.app/lucidchart/77bbbb3e-dd2b-47c2-abea-309526c31196/edit?invitationId=inv_4b126c42-0f00-4389-aa09-f047c77457b7&referringApp=slack&page=0_0#
+[Diagrama de despliegue](https://lucid.app/lucidchart/77bbbb3e-dd2b-47c2-abea-309526c31196/edit?invitationId=inv_4b126c42-0f00-4389-aa09-f047c77457b7&referringApp=slack&page=0_0#)
+
+<img width="1246" alt="Screenshot 2023-10-21 at 12 01 24 PM" src="https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/8811999/fc4fd482-564f-4833-bee6-0acf0f5ddb2f">
+
 
 **Diagrama de información**
 
 # Analisis de capacidad
 **Plan de análisis de capacidad**
 _**Objetivos**_
-* Determinar el limite de conversiones por minuto que el sistema puede manejar sin degrarse en diferentes infraestructuras. 
-* Determinar el número de conversiones por minuto que el sistema puede manejar en estado normal en diferentes infraestructuras.
-* Determinar el número de conversiones por minuto que el sistema puede manejar en estado degradado en diferentes infraestructuras.
-* Registrar el porcentaje de peticiones fallidas cuando el sistema este en operación normal.
-* Registrar el porcentaje de peticiones fallidas cuando el sistema este en operación degradada.
+* Determinar el **limite de conversiones por minuto** que puede manejar el sistema **sin degrarse** en diferentes infraestructuras. 
+* Determinar el **número de conversiones por minuto** que puede manejar el sistema en **operación normal** en diferentes infraestructuras.
+* Determinar el **número de conversiones por minuto** que puede manejar el sistema en **operación degradada** en diferentes infraestructuras.
+* Registrar el **porcentaje de peticiones fallidas** cuando el sistema este en **operación normal**.
+* Registrar el **porcentaje de peticiones fallidas** cuando el sistema este en **operación degradada**.
+* Determinar la **cantidad de usuarios concurrentes** que puede manejar el sistema **sin degrarse** en diferentes infraestructuras. 
+* Determinar la **cantidad de usuarios concurrentes** que puede manejar el sistema en **operación degradada** en diferentes infraestructuras.
+* Determinar el **promedio de tiempo de respuesta** del componente API al subir archivos cuando sistema esta en **operación normal** en diferentes infraestructuras. 
+* Determinar el **promedio de tiempo de respuesta** del componente Worker-Converter al convertir archivos cuando sistema esta en **operación normal** en diferentes infraestructuras. 
 
 **Requisitos previos**
 La aplicación para convertir entre los formatos de video: MP4 - WEBM - AVI - MPEG – WMV funcionando en ambiente local con docker y con Postman
-(Video Converter)[https://github.com/leinaro/MISW-4204-2023-15-video-converter]
+[Video Converter](https://github.com/leinaro/MISW-4204-2023-15-video-converter)
 
 **Proposito del experimento**
-Evaluar el rendimiento de la aplicación de conversión de formatos de video (MP4 - WEBM - AVI - MPEG – WMV) para determinar las cargas de trabajo que el sistema puede manejar de manera eficiente y sin degradación del rendimiento en diferentes infraestructuras.
+Evaluar el rendimiento de la aplicación de conversión de formatos de video (MP4 - WEBM - AVI - MPEG – WMV) para determinar tiempos de respuesta, usuarios concurrentes y las cargas de trabajo que el sistema puede manejar de manera eficiente y sin degradación del rendimiento en diferentes ambientes e infraestructuras.
 
 **Restricciones de las pruebas​**
 * Los archivos deben pesar entre 15 mb y 50 mb.
@@ -34,8 +47,9 @@ Evaluar el rendimiento de la aplicación de conversión de formatos de video (MP
 * Las pruebas se repetiran 5 veces.
 
 **Elementos de arquitectura involucrados​**
-* Componente `worker_converter`
-* Componente `api`
+* Componente `api`: este componente se encarga de recibir las peticiones del usuario, para los escenarios de prueba registrados cargar archivos y convertirlos. Con el endpoint `/task` el usuario podrá subir un archivo y especificar el formato de conversion deseado, el componente API guardara en la `base de datos postgres` una referencia a la tarea solucitada y creara el mensaje en la cola de mensajeria de `Redis`, que sera resuelto más adelante por el componente `worker_converter`
+* Componente `worker_converter`: este componente se encarga de leer las peticiones creadas en `Redis` con `Celery` y realizar la operación respectiva de conversión, leyendo el archivo y actualizando la tarea en la `base de datos postgres`, conviertiendolo por medio del uso de la libreria `ffmpeg` al formato especificado por el usuario, y guardando el archivo resultante y actualizando la tarea en la `base de datos postgres`.
+
 
 **Punto de sensibilidad​**
 El punto de sensibilidad será el componente worker_converter que estará tomando todos los archivos de la cola de mensajeria, los convertira al formato seleccionado y los guardará en la base de datos, de manera que este sera nuestra cuello de botella.
@@ -48,5 +62,9 @@ El punto de sensibilidad será el componente worker_converter que estará tomand
   * Incrementar gradualmente la carga de trabajo de conversiones aleatorias entre MP4 - WEBM - AVI - MPEG – WMV desde 10 conversiones por minuto hasta alcanzar hasta alcanzar el 70% de la capacidad de la CPU para determinar cuantas conversiones por minuto puede ejecutar el sistema antes de empezar a degradarse.
   * Incrementar la carga de trabajo de conversiones aleatorias entre MP4 - WEBM - AVI - MPEG – WMV sobre el 70% de la capacidad de la CPU para determinar si se producen bloqueos, fallos o el sistema logra recuperarse.
   * Incrementar gradualmente la carga de trabajo de conversiones aleatorias entre MP4 - WEBM - AVI - MPEG – WMV desde 10 conversiones por minuto hasta alcanzar hasta alcanzar el 70% de la capacidad de la CPU y mantenerla por 5 minutos para determinar para determinar si se producen si hay cambios en los tiempos de conversion.
+
+Herramientas
+
+Resultados esperados
 
 
