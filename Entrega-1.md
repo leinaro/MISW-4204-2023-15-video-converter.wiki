@@ -80,8 +80,9 @@ El punto de sensibilidad será el componente worker_converter que estará tomand
   * Incrementar la carga de trabajo de conversiones aleatorias entre MP4 - WEBM - AVI - MPEG – WMV sobre el 70% de la capacidad de la CPU para determinar si se producen bloqueos, fallos o el sistema logra recuperarse.
   * Incrementar gradualmente la carga de trabajo de conversiones aleatorias entre MP4 - WEBM - AVI - MPEG – WMV desde 10 conversiones por minuto hasta alcanzar hasta alcanzar el 70% de la capacidad de la CPU y mantenerla por 5 minutos para determinar para determinar si se producen si hay cambios en los tiempos de conversion.
 
-Herramientas
-Se ha definido la implementación de la herramienta K6 para llevar a cabo las pruebas de carga, junto con Glances para supervisar el estado de la máquina durante la ejecución de dichas pruebas.
+**Herramientas**
+
+Se ha definido la implementación de la herramienta **K6** para llevar a cabo las pruebas de carga, junto con **Glances** para supervisar el estado de la máquina durante la ejecución de dichas pruebas.
 
 En cuanto a Glances, es una herramienta de supervisión multiplataforma que tiene como objetivo presentar la máxima información a través de una interfaz basada en curses o web.
 
