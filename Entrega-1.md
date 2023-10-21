@@ -36,8 +36,8 @@ Se muestra el flujo de la información a traves de la aplicación desde que se e
 
 
 
-# Analisis de capacidad
-**Plan de análisis de capacidad**
+# Analisis de capacidad (plan de pruebas)
+
 _**Objetivos**_
 * Determinar el **limite de conversiones por minuto** que puede manejar el sistema **sin degrarse** en diferentes infraestructuras. 
 * Determinar el **número de conversiones por minuto** que puede manejar el sistema en **operación normal** en diferentes infraestructuras.
