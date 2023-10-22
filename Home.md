@@ -48,6 +48,7 @@ Git flow
 # Entregas
 
 * [Entrega 1]()
-  - Requisitos de desarrollo y despliegue.
-  - Plan de pruebas de carga.
+
+  - [Requisitos de desarrollo y despliegue](https://github.com/leinaro/MISW-4204-2023-15-video-converter/wiki/Proyecto-1-entrega-1-%E2%80%90-Arquitectura,-conclusiones-y-consideraciones)
+  - [Plan de pruebas de carga](https://github.com/leinaro/MISW-4204-2023-15-video-converter/wiki/Escenario-y-Pruebas-de-Estr%C3%A9s-API-REST-y-Batch)
 
