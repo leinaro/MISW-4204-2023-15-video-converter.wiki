@@ -53,7 +53,7 @@ _**Objetivos**_
 * Determinar la **cantidad de usuarios concurrentes** que puede manejar el sistema en **operación degradada** en diferentes infraestructuras.
 * Determinar el **promedio de tiempo de respuesta** del componente API al subir archivos cuando sistema esta en **operación normal** en diferentes infraestructuras. 
 * Determinar el **promedio de tiempo de respuesta** del componente Worker-Converter al convertir archivos cuando sistema esta en **operación normal** en diferentes infraestructuras. 
-
+* Comparar los resultados en diferentes infraestructuras, tradicional, nube publica, nube privada y escalable.
 
 _**Requisitos previos**_
 
