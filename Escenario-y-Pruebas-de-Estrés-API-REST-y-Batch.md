@@ -1,4 +1,7 @@
 # Analisis de capacidad (plan de pruebas)
+[Escenario y Pruebas de Estrés API REST y Batch.pdf](https://github.com/leinaro/MISW-4204-2023-15-video-converter/files/13064821/Escenario.y.Pruebas.de.Estres.API.REST.y.Batch.pdf)
+
+
 
 _**Proposito del experimento**_
 
