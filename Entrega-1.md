@@ -99,38 +99,38 @@ k6 es gratuito, centrado en el desarrollador y extensible.
 _**Resultados esperados**_
 
 1. **Determinar el límite de conversiones por minuto en diferentes infraestructuras:**
-   - Infraestructura en docker: El sistema puede manejar 300 conversiones por minuto antes de degradarse.
-   - Infraestructura en cloud: El sistema puede manejar 500 conversiones por minuto antes de degradarse.
+   - Infraestructura tradicional: El sistema puede manejar 300 conversiones por minuto antes de degradarse.
+   - Infraestructura cloud: El sistema puede manejar 500 conversiones por minuto antes de degradarse.
 
 2. **Determinar el número de conversiones por minuto en operación normal en diferentes infraestructuras:**
-   - Infraestructura en docker: El sistema maneja 250 conversiones por minuto sin degradación.
-   - Infraestructura en cloud: El sistema maneja 400 conversiones por minuto sin degradación.
+   - Infraestructura tradicional: El sistema maneja 250 conversiones por minuto sin degradación.
+   - Infraestructura cloud: El sistema maneja 400 conversiones por minuto sin degradación.
 
 3. **Determinar el número de conversiones por minuto en operación degradada en diferentes infraestructuras:**
-   - Infraestructura en docker: El sistema puede manejar 600 conversiones por minuto antes de degradarse en condiciones degradadas.
-   - Infraestructura en cloud: El sistema puede manejar 700 conversiones por minuto antes de degradarse en condiciones degradadas.
+   - Infraestructura tradicional: El sistema puede manejar 600 conversiones por minuto antes de degradarse en condiciones degradadas.
+   - Infraestructura cloud: El sistema puede manejar 700 conversiones por minuto antes de degradarse en condiciones degradadas.
 
 4. **Registrar el porcentaje de peticiones fallidas en operación normal:**
-   - En Infraestructura en Docker, el sistema registra un 5% de peticiones fallidas en operación normal.
-   - En Infraestructura en cloud, el sistema registra un 3% de peticiones fallidas en operación normal.
+   - En Infraestructura tradicional, el sistema registra un 5% de peticiones fallidas en operación normal.
+   - En Infraestructura cloud, el sistema registra un 3% de peticiones fallidas en operación normal.
 
 5. **Registrar el porcentaje de peticiones fallidas en operación degradada:**
-   - En Infraestructura en docker, el sistema registra un 10% de peticiones fallidas en operación degradada.
-   - En Infraestructura en cloud, el sistema registra un 8% de peticiones fallidas en operación degradada.
+   - En Infraestructura tradicional, el sistema registra un 10% de peticiones fallidas en operación degradada.
+   - En Infraestructura cloud, el sistema registra un 8% de peticiones fallidas en operación degradada.
 
 6. **Determinar la cantidad de usuarios concurrentes en diferentes infraestructuras:**
-   - Infraestructura en docker: El sistema puede manejar 500 usuarios concurrentes sin degradación.
-   - Infraestructura en cloud: El sistema puede manejar 800 usuarios concurrentes sin degradación.
+   - Infraestructura tradicional: El sistema puede manejar 500 usuarios concurrentes sin degradación.
+   - Infraestructura cloud: El sistema puede manejar 800 usuarios concurrentes sin degradación.
 
 7. **Determinar la cantidad de usuarios concurrentes en operación degradada en diferentes infraestructuras:**
-   - Infraestructura en docker: El sistema puede manejar 1000 usuarios concurrentes antes de degradarse en condiciones degradadas.
-   - Infraestructura en cloud: El sistema puede manejar 1200 usuarios concurrentes antes de degradarse en condiciones degradadas.
+   - Infraestructura tradicional: El sistema puede manejar 1000 usuarios concurrentes antes de degradarse en condiciones degradadas.
+   - Infraestructura cloud: El sistema puede manejar 1200 usuarios concurrentes antes de degradarse en condiciones degradadas.
 
 8. **Determinar el promedio de tiempo de respuesta del componente API al subir archivos en operación normal en diferentes infraestructuras:**
-   - En Infraestructura en docker, el promedio de tiempo de respuesta es de 500 ms.
-   - En Infraestructura en cloud, el promedio de tiempo de respuesta es de 450 ms.
+   - En Infraestructura tradicional, el promedio de tiempo de respuesta es de 500 ms.
+   - En Infraestructura cloud, el promedio de tiempo de respuesta es de 450 ms.
 
 9. **Determinar el promedio de tiempo de respuesta del componente Worker-Converter al convertir archivos en operación normal en diferentes infraestructuras:**
-   - En Infraestructura en docker, el promedio de tiempo de respuesta es de 2000 ms.
-   - En Infraestructura en cloud, el promedio de tiempo de respuesta es de 1800 ms.
+   - En Infraestructura tradicional, el promedio de tiempo de respuesta es de 2000 ms.
+   - En Infraestructura cloud, el promedio de tiempo de respuesta es de 1800 ms.
 
