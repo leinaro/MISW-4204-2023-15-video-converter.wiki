@@ -39,6 +39,7 @@ Se muestra el flujo de la información a traves de la aplicación desde que se e
 # Analisis de capacidad (plan de pruebas)
 
 _**Objetivos**_
+
 * Determinar el **limite de conversiones por minuto** que puede manejar el sistema **sin degrarse** en diferentes infraestructuras. 
 * Determinar el **número de conversiones por minuto** que puede manejar el sistema en **operación normal** en diferentes infraestructuras.
 * Determinar el **número de conversiones por minuto** que puede manejar el sistema en **operación degradada** en diferentes infraestructuras.
@@ -49,29 +50,33 @@ _**Objetivos**_
 * Determinar el **promedio de tiempo de respuesta** del componente API al subir archivos cuando sistema esta en **operación normal** en diferentes infraestructuras. 
 * Determinar el **promedio de tiempo de respuesta** del componente Worker-Converter al convertir archivos cuando sistema esta en **operación normal** en diferentes infraestructuras. 
 
-**Requisitos previos**
+_**Requisitos previos**_
+
 La aplicación para convertir entre los formatos de video: MP4 - WEBM - AVI - MPEG – WMV funcionando en ambiente local con docker y con Postman
 [Video Converter](https://github.com/leinaro/MISW-4204-2023-15-video-converter)
 
-**Proposito del experimento**
+_**Proposito del experimento**_
+
 Evaluar el rendimiento de la aplicación de conversión de formatos de video (MP4 - WEBM - AVI - MPEG – WMV) para determinar tiempos de respuesta, usuarios concurrentes y las cargas de trabajo que el sistema puede manejar de manera eficiente y sin degradación del rendimiento en diferentes ambientes e infraestructuras.
 
-**Restricciones de las pruebas​**
+_**Restricciones de las pruebas​**_
+
 * Los archivos deben pesar entre 15 mb y 50 mb.
 * El tiempo de carga de archivos se considera degradado si toma más de 10 segundos.
 * El tiempo de conversion se considera degradado si toma más de 1 minuto.
 * Las pruebas se repetiran 3 veces.
 
-**Elementos de arquitectura involucrados​**
+_**Elementos de arquitectura involucrados​**_
+
 * Componente `api`: este componente se encarga de recibir las peticiones del usuario, para los escenarios de prueba registrados cargar archivos y convertirlos. Con el endpoint `/task` el usuario podrá subir un archivo y especificar el formato de conversion deseado, el componente API guardara en la `base de datos postgres` una referencia a la tarea solucitada y creara el mensaje en la cola de mensajeria de `Redis`, que sera resuelto más adelante por el componente `worker_converter`
 * Componente `worker_converter`: este componente se encarga de leer las peticiones creadas en `Redis` con `Celery` y realizar la operación respectiva de conversión, leyendo el archivo y actualizando la tarea en la `base de datos postgres`, conviertiendolo por medio del uso de la libreria `ffmpeg` al formato especificado por el usuario, y guardando el archivo resultante y actualizando la tarea en la `base de datos postgres`.
 
 
-**Punto de sensibilidad​**
+_**Punto de sensibilidad​**_
 
 El punto de sensibilidad será el componente worker_converter que estará tomando todos los archivos de la cola de mensajeria, los convertira al formato seleccionado y los guardará en la base de datos, de manera que este sera nuestra cuello de botella.
 
-**Escenarios de prueba**
+_**Escenarios de prueba**_
 
 * Cargar archivos 
   * Incrementar gradualmente la carga de trabajo de endpoint de subida de archivos entre MP4 - WEBM - AVI - MPEG – WMV desde 10 archivos minuto hasta alcanzar 1000 archivos por minuto o alcanzar el 70% de la capacidad de la CPU.
@@ -80,7 +85,7 @@ El punto de sensibilidad será el componente worker_converter que estará tomand
   * Incrementar la carga de trabajo de conversiones aleatorias entre MP4 - WEBM - AVI - MPEG – WMV sobre el 70% de la capacidad de la CPU para determinar si se producen bloqueos, fallos o el sistema logra recuperarse.
   * Incrementar gradualmente la carga de trabajo de conversiones aleatorias entre MP4 - WEBM - AVI - MPEG – WMV desde 10 conversiones por minuto hasta alcanzar hasta alcanzar el 70% de la capacidad de la CPU y mantenerla por 5 minutos para determinar para determinar si se producen si hay cambios en los tiempos de conversion.
 
-**Herramientas**
+_**Herramientas**_
 
 Se ha definido la implementación de la herramienta **K6** para llevar a cabo las pruebas de carga, junto con **Glances** para supervisar el estado de la máquina durante la ejecución de dichas pruebas.
 
@@ -90,8 +95,7 @@ Por otro lado, Grafana k6 es una herramienta de pruebas de carga de código abie
 k6 es gratuito, centrado en el desarrollador y extensible.
 
 
-Resultados esperados
-Aquí tienes ejemplos de resultados esperados para el plan de pruebas que has descrito:
+_**Resultados esperados**_
 
 1. **Determinar el límite de conversiones por minuto en diferentes infraestructuras:**
    - Infraestructura en docker: El sistema puede manejar 300 conversiones por minuto antes de degradarse.
