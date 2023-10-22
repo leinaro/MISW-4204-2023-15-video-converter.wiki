@@ -68,13 +68,13 @@ _**Restricciones de las pruebas​**_
 
 _**Elementos de arquitectura involucrados​**_
 
-* Componente `api`: este componente se encarga de recibir las peticiones del usuario, para los escenarios de prueba registrados cargar archivos y convertirlos. Con el endpoint `/task` el usuario podrá subir un archivo y especificar el formato de conversion deseado, el componente API guardara en la `base de datos postgres` una referencia a la tarea solucitada y creara el mensaje en la cola de mensajeria de `Redis`, que sera resuelto más adelante por el componente `worker_converter`
-* Componente `worker_converter`: este componente se encarga de leer las peticiones creadas en `Redis` con `Celery` y realizar la operación respectiva de conversión, leyendo el archivo y actualizando la tarea en la `base de datos postgres`, conviertiendolo por medio del uso de la libreria `ffmpeg` al formato especificado por el usuario, y guardando el archivo resultante y actualizando la tarea en la `base de datos postgres`.
+* Componente `api`: este componente se encarga de recibir las peticiones del usuario, para los escenarios de prueba registrados cargar archivos y convertirlos. Con el endpoint `/task` el usuario podrá subir un archivo y especificar el formato de conversion deseado, el componente API guardara en la `base de datos postgres` una referencia a la tarea solicitada y creara el mensaje en la cola de mensajeria de `Redis`, que sera resuelto más adelante por el componente `worker_converter`
+* Componente `worker_converter`: este componente se encarga de leer las peticiones creadas en `Redis` con `Celery` y ejecutará el comando respectivo de conversión, leyendo el archivo y actualizando la tarea en la `base de datos postgres`, conviertiendolo por medio del uso de la libreria `ffmpeg` al formato especificado por el usuario, guardando el archivo resultante y actualizando la tarea en la `base de datos postgres`.
 
 
 _**Punto de sensibilidad​**_
 
-El punto de sensibilidad será el componente worker_converter que estará tomando todos los archivos de la cola de mensajeria, los convertira al formato seleccionado y los guardará en la base de datos, de manera que este sera nuestra cuello de botella.
+El punto de sensibilidad será el componente `worker_converter` que estará tomando todos los mensajas de la cola de mensajeria, para ejecutar las operaciones de conversion. 
 
 _**Escenarios de prueba**_
 
