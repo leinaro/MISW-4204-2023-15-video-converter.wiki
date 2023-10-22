@@ -38,6 +38,10 @@ Se muestra el flujo de la información a traves de la aplicación desde que se e
 
 # Analisis de capacidad (plan de pruebas)
 
+_**Proposito del experimento**_
+
+Evaluar el rendimiento de la aplicación de conversión de formatos de video (MP4 - WEBM - AVI - MPEG – WMV) para determinar tiempos de respuesta, usuarios concurrentes y las cargas de trabajo que el sistema puede manejar de manera eficiente y sin degradación del rendimiento en diferentes ambientes e infraestructuras.
+
 _**Objetivos**_
 
 * Determinar el **limite de conversiones por minuto** que puede manejar el sistema **sin degrarse** en diferentes infraestructuras. 
@@ -50,14 +54,11 @@ _**Objetivos**_
 * Determinar el **promedio de tiempo de respuesta** del componente API al subir archivos cuando sistema esta en **operación normal** en diferentes infraestructuras. 
 * Determinar el **promedio de tiempo de respuesta** del componente Worker-Converter al convertir archivos cuando sistema esta en **operación normal** en diferentes infraestructuras. 
 
+
 _**Requisitos previos**_
 
 La aplicación para convertir entre los formatos de video: MP4 - WEBM - AVI - MPEG – WMV funcionando en ambiente local con docker y con Postman
 [Video Converter](https://github.com/leinaro/MISW-4204-2023-15-video-converter)
-
-_**Proposito del experimento**_
-
-Evaluar el rendimiento de la aplicación de conversión de formatos de video (MP4 - WEBM - AVI - MPEG – WMV) para determinar tiempos de respuesta, usuarios concurrentes y las cargas de trabajo que el sistema puede manejar de manera eficiente y sin degradación del rendimiento en diferentes ambientes e infraestructuras.
 
 _**Restricciones de las pruebas​**_
 
