@@ -1,3 +1,6 @@
+# Documento entrega 1
+[Proyecto 1 entrega 1 - Arquitectura, conclusiones y consideraciones.pdf](https://github.com/leinaro/MISW-4204-2023-15-video-converter/files/13064822/Proyecto.1.entrega.1.-.Arquitectura.conclusiones.y.consideraciones.pdf)
+
 # Requisitos de desarrollo y despliegue (Arquitectura)
 **Vista de contexto Modelo de contexto**
 
