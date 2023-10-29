@@ -206,7 +206,7 @@ sudo systemctl restart redis-server.service
 ```
 # Configuracion maquina AWS
 
-## Configuracion maquina 4 (Redis Server)
+## Configuración maquina 5 (Ubuntu - K6)
 
 - Crear instancia con ubuntu en AWS
 
@@ -221,4 +221,11 @@ echo “deb https://dl.k6.io/deb stable main” | sudo tee /etc/apt/sources.list
 - Instalar K6
 ```bash
 sudo apt-get update && sudo apt-get install k6
+```
+- Lanzar comando de ejecución de pruebas
+```bash
+k6 run scriptVideoConverter.js --out json=VideoConverter.json --out csv=VideoConverter.csv --log-output=file=VideoConverter.log
+```
+
+
 ```
