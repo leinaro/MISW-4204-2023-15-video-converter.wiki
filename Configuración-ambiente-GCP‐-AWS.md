@@ -3,6 +3,7 @@
 ## Requerimientos
 
 - 4 maquinas corriendo en GCP
+- 1 maquina corriendo en AWS
 - Instancia de SQL Server en GCP
 - gcloud SDK instalado en maquina local
 - gcloud SDK configurado en el proyecto de GCP y con acceso a las maquinas
