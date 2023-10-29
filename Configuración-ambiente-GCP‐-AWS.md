@@ -209,9 +209,9 @@ sudo systemctl restart redis-server.service
 ## Configuración maquina 5 (Ubuntu - K6)
 
 - Crear instancia con ubuntu en AWS
-
+```bash
    Se crea una maquina tipo t2.medium
-
+```
 - Prepara ambiente en Ubuntu
 
 ```bash
