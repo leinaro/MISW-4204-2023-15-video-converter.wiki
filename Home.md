@@ -57,3 +57,4 @@ Git flow
  ## Entrega 2  (semana 3)
 - [Video sustentación](https://uniandes-my.sharepoint.com/:v:/g/personal/ia_rojas2_uniandes_edu_co/EavcyEaHReRGk0CysnkfjsoBuKqmS3_P0xRJHsHKKkeWQw?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0RpcmVjdCJ9fQ&e=BHUMIP)
 - [Configuracion ambiente GCP](https://github.com/leinaro/MISW-4204-2023-15-video-converter/wiki/Configuraci%C3%B3n-ambiente-GCP%E2%80%90-AWS)
+- [Resultados de las Pruebas](https://github.com/leinaro/MISW-4204-2023-15-video-converter/wiki/Resultados-de-la-ejecuci%C3%B3n-de-las-pruebas)
