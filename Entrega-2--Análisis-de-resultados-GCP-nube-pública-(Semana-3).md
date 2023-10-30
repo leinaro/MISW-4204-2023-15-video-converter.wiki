@@ -63,7 +63,9 @@ En promedio los tiempos de respuesta del componente API (capa web) es de **455ms
 
 ### 9) Determinar el promedio de tiempo de respuesta del componente Worker-Converter al convertir archivos cuando sistema esta en operación normal en diferentes infraestructuras.
 
-En promedio los tiempos de respuesta del componente API (capa web) es de **27 segundos**
+En promedio los tiempos de respuesta del componente Worker (capa batch) es de **27 segundos** para las primeras iteraciones sistema en operacion normal
+En promedio los tiempos de respuesta del componente Worker (capa batch) es de **76.5 segundos** ùltimas iteraciones sistema en operacion degradado
+
 
 ###  10) Comparar los resultados en diferentes infraestructuras, tradicional, nube publica, nube privada y escalable.
 
@@ -90,5 +92,6 @@ batch:
 ### SLA
 acuerdo de nivel de servicio (SLA)
 
+por determinar en las siguientes iteraciones dado que depende de los SLI y SLO.
 
 
