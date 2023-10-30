@@ -10,7 +10,7 @@ Después de tener configuradas las máquinas virtuales de Compute engine (GCP) y
 a continuación daremos respuesta a las preguntas planteadas en el plan de pruebas 
 
 
-## 1) Determinar el limite de conversiones por minuto que puede manejar el sistema sin degrarse en diferentes infraestructuras.
+### 1) Determinar el limite de conversiones por minuto que puede manejar el sistema sin degrarse en diferentes infraestructuras.
 
 ![Instancias GCP](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/61a0edfa-90f2-4c16-9ed0-e0dabcdd5727)
 
@@ -24,14 +24,14 @@ La infrestructura compuesta por
 Nos permitió llegar a un maximo de 2 conversiones por minuto teniendo en cuenta que la intancia del worker se degrada rápidamente después de completar la segunda tarea de conversión.
 
 
-- 2) Determinar el número de conversiones por minuto que puede manejar el sistema en operación normal en diferentes infraestructuras.
-```bash
+### 2) Determinar el número de conversiones por minuto que puede manejar el sistema en operación normal en diferentes infraestructuras.
+
 Como esta es la segunda entrega, solo se podrá obtener datos relevantes para este item a partir de las tercera entrega.
-```
-- 3) Determinar el número de conversiones por minuto que puede manejar el sistema en operación degradada en diferentes infraestructuras.
-```bash
+
+### 3) Determinar el número de conversiones por minuto que puede manejar el sistema en operación degradada en diferentes infraestructuras.
+
 actualmente el sistema soporta solo 1 video por minuto ya que despues de realizar 2 operaciones al worker le toma en promedio 13o segundos en procesar el siguiente video.
-```
+
 - 4) Registrar el porcentaje de peticiones fallidas cuando el sistema este en operación normal.
 ```bash
 El componente
