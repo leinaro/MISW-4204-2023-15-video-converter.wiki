@@ -1,4 +1,37 @@
-Resultados de la ejecución de las pruebas
+# Resultados de la ejecución de las pruebas
+
+Este documento fué construido a partir de la sesión registrada en el siguiente video:
+
+- [Entrega 2 - Video sustentación](https://uniandes-my.sharepoint.com/:v:/g/personal/ia_rojas2_uniandes_edu_co/EavcyEaHReRGk0CysnkfjsoBuKqmS3_P0xRJHsHKKkeWQw?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0RpcmVjdCJ9fQ&e=BHUMIP)
+
+
+Después de tener configuradas las máquinas virtuales de Compute engine (GCP) y Amazon EC2 procedimos a ejecutar las pruebas de carga utilizando la herramienta K6 desde el servidor en aws.
+
+a continuación daremos respuesta a las preguntas planteadas en el plan de pruebas 
+
+
+- 1) Determinar el limite de conversiones por minuto que puede manejar el sistema sin degrarse en diferentes infraestructuras.
+
+La infrestructura compuesta por 
+4 maquinas corriendo en GCP
+![image](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/61a0edfa-90f2-4c16-9ed0-e0dabcdd5727)
+
+1 maquina corriendo en AWS
+  maquina tipo t2.medium
+
+Nos permitió llegar a un maximo de 2 conversiones por minuto teniendo en cuenta que la intancia del worker se degrada rápidamente después de completar la segunda tarea de conversión.
+
+
+- 2) Determinar el número de conversiones por minuto que puede manejar el sistema en operación normal en diferentes infraestructuras.
+- 3) Determinar el número de conversiones por minuto que puede manejar el sistema en operación degradada en diferentes infraestructuras.
+- 4) Registrar el porcentaje de peticiones fallidas cuando el sistema este en operación normal.
+- 5) Registrar el porcentaje de peticiones fallidas cuando el sistema este en operación degradada.
+- 6) Determinar la cantidad de usuarios concurrentes que puede manejar el sistema sin degrarse en diferentes infraestructuras.
+- 7) Determinar la cantidad de usuarios concurrentes que puede manejar el sistema en operación degradada en diferentes infraestructuras.
+- 8) Determinar el promedio de tiempo de respuesta del componente API al subir archivos cuando sistema esta en operación normal en diferentes infraestructuras.
+- 9) Determinar el promedio de tiempo de respuesta del componente Worker-Converter al convertir archivos cuando sistema esta en operación normal en diferentes infraestructuras.
+- 10) Comparar los resultados en diferentes infraestructuras, tradicional, nube publica, nube privada y escalable.
+
 
 ![SalidaK6](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/76cf65c1-98ba-4ad5-b113-f3f7c30b80dd)
 
