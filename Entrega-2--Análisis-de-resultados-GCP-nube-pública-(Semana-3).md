@@ -71,17 +71,23 @@ esta comparación solo se podrá realizar a partir de la tercera entrega.
 
 
 
-
+### Uso de cpu 
 ![UsoDeCPU](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/8dfc4c96-e33a-46e3-ac9f-58094b154525)
 
 
-
+### SLI
 indicador de nivel de servicio (SLI)
-cantidad de videos procesados por minuto.
 
+web: latencia, tiempo de respuesta de cada request menor a 500ms
+batch: latencia, tiempo que transcurre en convertir el formato del video.
+
+### SLO
 objetivo de nivel de servicio (SLO)
 
+web: 98% de las peticiones debe responder en menos de 500 ms.
+batch: 
 
+### SLA
 acuerdo de nivel de servicio (SLA)
 
 
