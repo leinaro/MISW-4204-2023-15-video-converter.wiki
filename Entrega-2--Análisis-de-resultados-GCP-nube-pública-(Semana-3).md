@@ -21,7 +21,7 @@ La infrestructura compuesta por
 1 maquina corriendo en AWS
   maquina tipo t2.medium
 
-Nos permitió llegar a un maximo de 2 conversiones por minuto teniendo en cuenta que la intancia del worker se degrada rápidamente después de completar la segunda tarea de conversión.
+Nos permitió llegar a un **maximo de 2 conversiones por minuto** teniendo en cuenta que la intancia del worker se degrada rápidamente después de completar la segunda tarea de conversión.
 
 
 ### 2) Determinar el número de conversiones por minuto que puede manejar el sistema en operación normal en diferentes infraestructuras.
@@ -30,30 +30,44 @@ Como esta es la segunda entrega, solo se podrá obtener datos relevantes para es
 
 ### 3) Determinar el número de conversiones por minuto que puede manejar el sistema en operación degradada en diferentes infraestructuras.
 
-actualmente el sistema soporta solo 1 video por minuto ya que despues de realizar 2 operaciones al worker le toma en promedio 13o segundos en procesar el siguiente video.
+actualmente el sistema soporta solo 1 video por minuto ya que despues de realizar **2** operaciones al worker le toma en promedio **130 segundos** en procesar el siguiente video.
 
 ### 4) Registrar el porcentaje de peticiones fallidas cuando el sistema este en operación normal.
 
-
-
 ![SalidaK6](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/76cf65c1-98ba-4ad5-b113-f3f7c30b80dd)
 
-Durante la ejecución de las pruebas en cada una de las iteraciones el componente
+Durante la ejecución de las pruebas en cada una de las iteraciones el componente web_server_01 fué capaz de procesar todas las peticiones sin reportar fallos, lo cual nos permite deducir que para esta entrega y esta arquitectura del sistema el porcentaje de peticiones fallidas en el componente web es del **0%**.
 
 ### 5) Registrar el porcentaje de peticiones fallidas cuando el sistema este en operación degradada.
 
+A pesar de que incrementamos el número de iteraciones y el número usuarios concurrentes, el componentre web nunca rechazó una petición lo cual nos lleva a pensar que con la configuración actual tenemos disponibilidad de la capa web del 100%, esperamos ver cambios en este comportamiento en las siguientes entregas. 
 
 ### 6) Determinar la cantidad de usuarios concurrentes que puede manejar el sistema sin degrarse en diferentes infraestructuras.
 
+Altualmente enviamos diferentes configuraciones de usuarios concurrentes con los siguientes resultados.
+|usuarios concurrentes | requests |capa web| worker|estado del sistema |
+|-|-|--|-|--|
+|1 usuario |3 iteraciones |normal, latencia < 455ms|normal|normal|
+|1 usuario | 4 iteraciones|normal, latencia < 455ms|aumento en 50% en tiempos de conversión de video|empieza a degradarse la capa batch|  
+|2 usuarios concurrentes| 3 iteraciones|normal, latencia < 455ms|aumento en 100% en tiempos de conversión de video| empieza a degradarse capa batch|
+|5 usuarios concurrentes| 10 iteraciones|normal, latencia < 455ms|degradado|degradado| 
+
+
 ### 7) Determinar la cantidad de usuarios concurrentes que puede manejar el sistema en operación degradada en diferentes infraestructuras.
+
+Actualmente vemos que a partir de 2 usuarios concurrentes y 3 iteraciones el sistema empieza degradarse.
 
 ### 8) Determinar el promedio de tiempo de respuesta del componente API al subir archivos cuando sistema esta en operación normal en diferentes infraestructuras.
 
+En promedio los tiempos de respuesta del componente API (capa web) es de **455ms**
+
 ### 9) Determinar el promedio de tiempo de respuesta del componente Worker-Converter al convertir archivos cuando sistema esta en operación normal en diferentes infraestructuras.
+
+En promedio los tiempos de respuesta del componente API (capa web) es de **27 segundos**
 
 ###  10) Comparar los resultados en diferentes infraestructuras, tradicional, nube publica, nube privada y escalable.
 
-
+esta comparación solo se podrá realizar a partir de la tercera entrega.
 
 
 
