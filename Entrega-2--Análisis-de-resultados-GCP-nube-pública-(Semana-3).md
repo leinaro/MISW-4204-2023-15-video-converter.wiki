@@ -3,6 +3,7 @@
 Este documento fué construido a partir de la sesión registrada en el siguiente video:
 
 - [Entrega 2 - Video sustentación](https://uniandes-my.sharepoint.com/:v:/g/personal/ia_rojas2_uniandes_edu_co/EavcyEaHReRGk0CysnkfjsoBuKqmS3_P0xRJHsHKKkeWQw?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0RpcmVjdCJ9fQ&e=BHUMIP)
+- [Anexo, reportes generados](https://uniandes-my.sharepoint.com/:f:/g/personal/jd_rios2_uniandes_edu_co/Eo9bqhi2yTZHiUmGx3XKD-wBeQfuveSOr65XWhfNpB5WTA?e=QJEsAP)
 
 
 Después de tener configuradas las máquinas virtuales de Compute engine (GCP) y Amazon EC2 procedimos a ejecutar las pruebas de carga utilizando la herramienta K6 desde el servidor en aws.
