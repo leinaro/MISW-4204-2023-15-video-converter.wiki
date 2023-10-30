@@ -36,21 +36,22 @@ actualmente el sistema soporta solo 1 video por minuto ya que despues de realiza
 
 ![SalidaK6](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/76cf65c1-98ba-4ad5-b113-f3f7c30b80dd)
 
-Durante la ejecución de las pruebas en cada una de las iteraciones el componente web_server_01 fué capaz de procesar todas las peticiones sin reportar fallos, lo cual nos permite deducir que para esta entrega y esta arquitectura del sistema el porcentaje de peticiones fallidas en el componente web es del **0%**.
+Durante la ejecución de las pruebas en cada una de las iteraciones el componente web_server_01 fué capaz de procesar todas las peticiones sin reportar fallos, solo se vieron incrementos en los tiempos de respuesta cuando el sistema empieza a degradarse. lo cual nos permite deducir que para esta entrega y esta arquitectura del sistema el porcentaje de peticiones fallidas (tiempo respuesta > 500ms) en el componente web es del **2%**.
 
 ### 5) Registrar el porcentaje de peticiones fallidas cuando el sistema este en operación degradada.
 
-A pesar de que incrementamos el número de iteraciones y el número usuarios concurrentes, el componentre web nunca rechazó una petición lo cual nos lleva a pensar que con la configuración actual tenemos disponibilidad de la capa web del 100%, esperamos ver cambios en este comportamiento en las siguientes entregas. 
+A pesar de que incrementamos el número de iteraciones y el número usuarios concurrentes, el componentre web nunca rechazó una petición, sin embargo los tiempos de respuesta tienen ligeros aumentos cuando el sistema empieza a dregradarse. lo cual nos lleva a pensar que con la configuración actual tenemos alta disponibilidad de la capa web con valores cercanos al 98% de las peticiones con tiempo de respuesta menor a 500ms.
+Esperamos ver cambios en este comportamiento en las siguientes entregas. 
 
 ### 6) Determinar la cantidad de usuarios concurrentes que puede manejar el sistema sin degrarse en diferentes infraestructuras.
 
 Altualmente enviamos diferentes configuraciones de usuarios concurrentes con los siguientes resultados.
 |usuarios concurrentes | requests |capa web| worker|estado del sistema |
 |-|-|--|-|--|
-|1 usuario |3 iteraciones |normal, latencia < 455ms|normal|normal|
+|1 usuario |3 iteraciones |normal, latencia < 379.28ms|normal|normal|
 |1 usuario | 4 iteraciones|normal, latencia < 455ms|aumento en 50% en tiempos de conversión de video|empieza a degradarse la capa batch|  
-|2 usuarios concurrentes| 3 iteraciones|normal, latencia < 455ms|aumento en 100% en tiempos de conversión de video| empieza a degradarse capa batch|
-|5 usuarios concurrentes| 10 iteraciones|normal, latencia < 455ms|degradado|degradado| 
+|2 usuarios concurrentes| 3 iteraciones|leve aumento, latencia < 488ms|aumento en 100% en tiempos de conversión de video| empieza a degradarse capa batch|
+|5 usuarios concurrentes| 10 iteraciones|aumento tiempo de respuesta, latencia < 511.36ms|degradado|degradado| 
 
 
 ### 7) Determinar la cantidad de usuarios concurrentes que puede manejar el sistema en operación degradada en diferentes infraestructuras.
