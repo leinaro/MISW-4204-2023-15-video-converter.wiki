@@ -25,15 +25,15 @@ Nos permitió llegar a un maximo de 2 conversiones por minuto teniendo en cuenta
 
 - 2) Determinar el número de conversiones por minuto que puede manejar el sistema en operación normal en diferentes infraestructuras.
 ```bash
-
+Como esta es la segunda entrega, solo se podrá obtener datos relevantes para este item a partir de las tercera entrega.
 ```
 - 3) Determinar el número de conversiones por minuto que puede manejar el sistema en operación degradada en diferentes infraestructuras.
 ```bash
-
+actualmente el sistema soporta solo 1 video por minuto ya que despues de realizar 2 operaciones al worker le toma en promedio 13o segundos en procesar el siguiente video.
 ```
 - 4) Registrar el porcentaje de peticiones fallidas cuando el sistema este en operación normal.
 ```bash
-
+El componente
 ```
 - 5) Registrar el porcentaje de peticiones fallidas cuando el sistema este en operación degradada.
 ```bash
@@ -65,5 +65,16 @@ Nos permitió llegar a un maximo de 2 conversiones por minuto teniendo en cuenta
 
 
 ![UsoDeCPU](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/8dfc4c96-e33a-46e3-ac9f-58094b154525)
+
+
+
+indicador de nivel de servicio (SLI)
+cantidad de videos procesados por minuto.
+
+objetivo de nivel de servicio (SLO)
+
+
+acuerdo de nivel de servicio (SLA)
+
 
 
