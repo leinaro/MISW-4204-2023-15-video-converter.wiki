@@ -32,36 +32,29 @@ Como esta es la segunda entrega, solo se podrá obtener datos relevantes para es
 
 actualmente el sistema soporta solo 1 video por minuto ya que despues de realizar 2 operaciones al worker le toma en promedio 13o segundos en procesar el siguiente video.
 
-- 4) Registrar el porcentaje de peticiones fallidas cuando el sistema este en operación normal.
-```bash
-El componente
-```
-- 5) Registrar el porcentaje de peticiones fallidas cuando el sistema este en operación degradada.
-```bash
+### 4) Registrar el porcentaje de peticiones fallidas cuando el sistema este en operación normal.
 
-```
-- 6) Determinar la cantidad de usuarios concurrentes que puede manejar el sistema sin degrarse en diferentes infraestructuras.
-```bash
 
-```
-- 7) Determinar la cantidad de usuarios concurrentes que puede manejar el sistema en operación degradada en diferentes infraestructuras.
-```bash
-
-```
-- 8) Determinar el promedio de tiempo de respuesta del componente API al subir archivos cuando sistema esta en operación normal en diferentes infraestructuras.
-```bash
-
-```
-- 9) Determinar el promedio de tiempo de respuesta del componente Worker-Converter al convertir archivos cuando sistema esta en operación normal en diferentes infraestructuras.
-```bash
-
-```
-- 10) Comparar los resultados en diferentes infraestructuras, tradicional, nube publica, nube privada y escalable.
-```bash
-
-```
 
 ![SalidaK6](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/76cf65c1-98ba-4ad5-b113-f3f7c30b80dd)
+
+Durante la ejecución de las pruebas en cada una de las iteraciones el componente
+
+### 5) Registrar el porcentaje de peticiones fallidas cuando el sistema este en operación degradada.
+
+
+### 6) Determinar la cantidad de usuarios concurrentes que puede manejar el sistema sin degrarse en diferentes infraestructuras.
+
+### 7) Determinar la cantidad de usuarios concurrentes que puede manejar el sistema en operación degradada en diferentes infraestructuras.
+
+### 8) Determinar el promedio de tiempo de respuesta del componente API al subir archivos cuando sistema esta en operación normal en diferentes infraestructuras.
+
+### 9) Determinar el promedio de tiempo de respuesta del componente Worker-Converter al convertir archivos cuando sistema esta en operación normal en diferentes infraestructuras.
+
+###  10) Comparar los resultados en diferentes infraestructuras, tradicional, nube publica, nube privada y escalable.
+
+
+
 
 
 
