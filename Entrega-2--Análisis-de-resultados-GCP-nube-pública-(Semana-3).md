@@ -15,7 +15,8 @@ a continuación daremos respuesta a las preguntas planteadas en el plan de prueb
 ```bash
 La infrestructura compuesta por 
 4 maquinas corriendo en GCP
-![image](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/61a0edfa-90f2-4c16-9ed0-e0dabcdd5727)
+![Instancias GCP](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/61a0edfa-90f2-4c16-9ed0-e0dabcdd5727)
+
 
 1 maquina corriendo en AWS
   maquina tipo t2.medium
