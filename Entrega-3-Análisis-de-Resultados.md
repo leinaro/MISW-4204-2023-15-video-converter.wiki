@@ -2,98 +2,82 @@
 
 Este documento fué construido a partir de la sesión registrada en el siguiente video:
 
-- [Entrega 2 - Video sustentación](https://uniandes-my.sharepoint.com/:v:/g/personal/ia_rojas2_uniandes_edu_co/EavcyEaHReRGk0CysnkfjsoBuKqmS3_P0xRJHsHKKkeWQw?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0RpcmVjdCJ9fQ&e=BHUMIP)
-- [Anexo, reportes generados](https://uniandes-my.sharepoint.com/:f:/g/personal/jd_rios2_uniandes_edu_co/Eo9bqhi2yTZHiUmGx3XKD-wBeQfuveSOr65XWhfNpB5WTA?e=QJEsAP)
+- [Entrega 3 - Video sustentación semana 3]()
+
+Se realizaron diferentes ejecuciones de las pruebas,  la primera para determinar si realmente se estaban creando nuevas instancias de ComputeEngine
+se modificó el ajuste de escala automático para que autoescalara cuando se supera el 10% de Uso de CPU luego ejecutamos las pruebas de carga utilizando la herramienta K6 desde el servidor en aws.
+
+![image](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/b9bd63aa-848c-41ec-a08f-6ecce4a3817f)
 
 
-Después de tener configuradas las máquinas virtuales de Compute engine (GCP) y Amazon EC2 procedimos a ejecutar las pruebas de carga utilizando la herramienta K6 desde el servidor en aws.
+Altualmente enviamos diferentes configuraciones de usuarios concurrentes y tiupos de peticiones con los siguientes resultados.
 
-a continuación daremos respuesta a las preguntas planteadas en el plan de pruebas 
+### Prueba de autoescalamiento 
 
+Se comprobó que se estaban creando las 3 instancias cuando se superaba el 10% de uso de CPU
 
-### 1) Determinar el limite de conversiones por minuto que puede manejar el sistema sin degrarse en diferentes infraestructuras.
-
-![Instancias GCP](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/61a0edfa-90f2-4c16-9ed0-e0dabcdd5727)
-
-
-La infrestructura compuesta por 
-4 maquinas corriendo en GCP
-
-1 maquina corriendo en AWS
-  maquina tipo t2.medium
-
-Nos permitió llegar a un **maximo de 2 conversiones por minuto** teniendo en cuenta que la intancia del worker se degrada rápidamente después de completar la segunda tarea de conversión.
-
-
-### 2) Determinar el número de conversiones por minuto que puede manejar el sistema en operación normal en diferentes infraestructuras.
-
-Como esta es la segunda entrega, solo se podrá obtener datos relevantes para este item a partir de las tercera entrega.
-
-### 3) Determinar el número de conversiones por minuto que puede manejar el sistema en operación degradada en diferentes infraestructuras.
-
-actualmente el sistema soporta solo 1 video por minuto ya que despues de realizar **2** operaciones al worker le toma en promedio **130 segundos** en procesar el siguiente video.
-
-### 4) Registrar el porcentaje de peticiones fallidas cuando el sistema este en operación normal.
-
-![SalidaK6](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/76cf65c1-98ba-4ad5-b113-f3f7c30b80dd)
-
-Durante la ejecución de las pruebas en cada una de las iteraciones el componente web_server_01 fué capaz de procesar todas las peticiones sin reportar fallos, solo se vieron incrementos en los tiempos de respuesta cuando el sistema empieza a degradarse. lo cual nos permite deducir que para esta entrega y esta arquitectura del sistema el porcentaje de peticiones fallidas (tiempo respuesta > 500ms) en el componente web es del **2%**.
-
-### 5) Registrar el porcentaje de peticiones fallidas cuando el sistema este en operación degradada.
-
-A pesar de que incrementamos el número de iteraciones y el número usuarios concurrentes, el componentre web nunca rechazó una petición, sin embargo los tiempos de respuesta tienen ligeros aumentos cuando el sistema empieza a dregradarse. lo cual nos lleva a pensar que con la configuración actual tenemos alta disponibilidad de la capa web con valores cercanos al 98% de las peticiones con tiempo de respuesta menor a 500ms.
-Esperamos ver cambios en este comportamiento en las siguientes entregas. 
-
-### 6) Determinar la cantidad de usuarios concurrentes que puede manejar el sistema sin degrarse en diferentes infraestructuras.
-
-Altualmente enviamos diferentes configuraciones de usuarios concurrentes con los siguientes resultados.
-|usuarios concurrentes | requests |capa web| worker|estado del sistema |
+|usuarios concurrentes | requests |capa web|Ajuste de escala Uso de CPU|estado del sistema |
 |-|-|--|-|--|
-|1 usuario |3 iteraciones |normal, latencia < 379.28ms|normal|normal|
-|1 usuario | 4 iteraciones|normal, latencia < 455ms|aumento en 50% en tiempos de conversión de video|empieza a degradarse la capa batch|  
-|2 usuarios concurrentes| 3 iteraciones|leve aumento, latencia < 488ms|aumento en 100% en tiempos de conversión de video| empieza a degradarse capa batch|
-|5 usuarios concurrentes| 10 iteraciones|aumento tiempo de respuesta, latencia < 511.36ms|degradado|degradado| 
+|1 usuario |2 iteraciones |normal, latencia < 300.28ms|10%|normal - 1 instacia|
+|5 usuarios | 10 iteraciones|normal, latencia < 425.19ms|10%|normal - 3 instancias|  
+|5 usuarios | 100 iteraciones|normal, latencia < 425.19ms|10%|normal - 3 instancias| 
 
 
-### 7) Determinar la cantidad de usuarios concurrentes que puede manejar el sistema en operación degradada en diferentes infraestructuras.
+### Prueba real autoescalamiento Rango de 70% de uso de CPU 
+|usuarios concurrentes | requests| typo request |capa web|Ajuste de escala Uso de CPU|estado del sistema |
+|-|-|--|--|-|--|
+|1 usuario |2 iteraciones | login + video Upload|normal, latencia < 300 ms|70%|normal - 1 instacia|
+|5 usuarios | 10 iteraciones|login + video Upload|normal, latencia < 400 ms|70%|normal - 1 instancia|  
+|5 usuarios | 100 iteraciones|login + video Upload|normal, latencia < 400 ms|70%|normal - 1 instancia| 
+|7 usuarios | 500 iteraciones|login + video Upload|normal, latencia < 400 ms|70%|normal - 1 instancia| 
+|14 usuarios | 1000 iteraciones|login + video Upload|normal, latencia < 400 ms|70%|normal - 1 instancia| 
+|21 usuarios | 1500 iteraciones|login + video Upload|normal, latencia < 400 ms|70%|normal - 1 instancia| 
+|28 usuarios | 2000 iteraciones|login + video Upload|normal, latencia < 400 ms|70%|normal - 1 instancia| 
+|35 usuarios | 3500 iteraciones|login + video Upload|normal, latencia < 400 ms|70%|normal - 1 instancia| 
 
-Actualmente vemos que a partir de 2 usuarios concurrentes y 3 iteraciones el sistema empieza degradarse.
+Como se muestra en la tabla, creamos 5 instancias de ec2 en aws y cada instancia soportaba un maximo de 7 usuarios concurrentes con 500 iteraciones 
+al ejecutar los test no se superaba el ajuste de escala configurado (Uso de CPU del 70%)
+
+Por tal motivo creamos una nueva instancia de Aws y configuramos K6 para que enviara 60 mil peticiones con 20 mil usuarios concurrentes pero solo haciendo Login.
+
+## Caso Especial
+|usuarios concurrentes | requests| typo request |capa web|Ajuste de escala Uso de CPU|estado del sistema |
+|-|-|--|--|-|--|
+|20000 usuarios | 60000 iteraciones|login|normal, latencia < 400 ms|70%|normal - 3 instancia| 
+  
+Al lanzar las pruebas con las 6 maquinas de Aws pudimos superar el rango del 70% de uso de CPU  y se crearon las instancias de compute engine.
+ 
+
+A continuación daremos respuesta a algunas de las preguntas planteadas en el plan de pruebas 
+
+### 1) Determinar el usuarios concurrentes que puede manejar la capa web del sistema sin degrarse.
+
+pudimos comprobar que el sistema soporta al menos 35 usuarios concurrentes enviando un total de 3500 peticiones de login + upload de video de 7 MB en condiciones normales de operación, es decir sin superar el 70% de uso de CPU del grupo de instancias.
+
+Solo al agregar 20 mil usuaros concurrentes enviando 60 mil peticiones de login logramos que se crearan las nuevas insatncias de compute engine en el grupo de instancias.
+ 
 
 ### 8) Determinar el promedio de tiempo de respuesta del componente API al subir archivos cuando sistema esta en operación normal en diferentes infraestructuras.
 
 En promedio los tiempos de respuesta del componente API (capa web) es de **455ms**
 
-### 9) Determinar el promedio de tiempo de respuesta del componente Worker-Converter al convertir archivos cuando sistema esta en operación normal en diferentes infraestructuras.
 
-En promedio los tiempos de respuesta del componente Worker (capa batch) es de **27 segundos** para las primeras iteraciones sistema en operacion normal
-En promedio los tiempos de respuesta del componente Worker (capa batch) es de **76.5 segundos** ùltimas iteraciones sistema en operacion degradado
-
-
-###  10) Comparar los resultados en diferentes infraestructuras, tradicional, nube publica, nube privada y escalable.
-
-esta comparación solo se podrá realizar a partir de la tercera entrega.
-
-
-
-### Uso de cpu 
-![UsoDeCPU](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/8dfc4c96-e33a-46e3-ac9f-58094b154525)
-
+### Tiempo promedio para terminar (bajar) instancias cuando el Uso de CPU disminuye.
+15 minutos
 
 ### SLI
 indicador de nivel de servicio (SLI)
 
 web: latencia, tiempo de respuesta de cada request menor a 500ms
-batch: latencia, tiempo que transcurre en convertir el formato del video.
 
 ### SLO
 objetivo de nivel de servicio (SLO)
 
 web: 98% de las peticiones debe responder en menos de 500 ms.
-batch: 
+
 
 ### SLA
 acuerdo de nivel de servicio (SLA)
 
-por determinar en las siguientes iteraciones dado que depende de los SLI y SLO.
-
+Esperamos poder describir algún SLA despues de las pruebas de escalamiento de la capa batch.
 
