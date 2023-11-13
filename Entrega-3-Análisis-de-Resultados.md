@@ -2,7 +2,7 @@
 
 Este documento fué construido a partir de la sesión registrada en el siguiente video:
 
-- [Entrega 3 - Video sustentación semana 3]()
+- [Entrega 3 - Video sustentación semana 3](https://uniandes-my.sharepoint.com/personal/ia_rojas2_uniandes_edu_co/_layouts/15/stream.aspx?id=%2Fpersonal%2Fia%5Frojas2%5Funiandes%5Fedu%5Fco%2FDocuments%2FCloud%2Fentrega%205%2Emp4&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0RpcmVjdCJ9fQ&ga=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview)
 
 Se realizaron diferentes ejecuciones de las pruebas,  la primera para determinar si realmente se estaban creando nuevas instancias de ComputeEngine
 se modificó el ajuste de escala automático para que autoescalara cuando se supera el 10% de Uso de CPU luego ejecutamos las pruebas de carga utilizando la herramienta K6 desde el servidor en aws.
@@ -19,8 +19,14 @@ Se comprobó que se estaban creando las 3 instancias cuando se superaba el 10% d
 |usuarios concurrentes | requests |capa web|Ajuste de escala Uso de CPU|estado del sistema |
 |-|-|--|-|--|
 |1 usuario |2 iteraciones |normal, latencia < 300.28ms|10%|normal - 1 instacia|
-|5 usuarios | 10 iteraciones|normal, latencia < 425.19ms|10%|normal - 3 instancias|  
+|5 usuarios | 10 iteraciones|normal, latencia < 425.19ms|10%|normal - 2 instancias|  
 |5 usuarios | 100 iteraciones|normal, latencia < 425.19ms|10%|normal - 3 instancias| 
+
+2 instancias 10% de uso de CPU
+![image](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/871d98aa-5af4-4650-90bf-f411665e2450)
+
+3 instancias 10% de uso de CPU
+![image](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/27637709-8220-4280-b32c-ebbec3583b99)
 
 
 ### Prueba real autoescalamiento Rango de 70% de uso de CPU 
@@ -47,6 +53,8 @@ Por tal motivo creamos una nueva instancia de Aws y configuramos K6 para que env
   
 Al lanzar las pruebas con las 6 maquinas de Aws pudimos superar el rango del 70% de uso de CPU  y se crearon las instancias de compute engine.
  
+
+
 
 A continuación daremos respuesta a algunas de las preguntas planteadas en el plan de pruebas 
 
