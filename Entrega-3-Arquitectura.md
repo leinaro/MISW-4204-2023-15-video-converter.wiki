@@ -27,9 +27,9 @@ es importante resaltar que el componente **converter_worker** (process group) es
 
 **Vista información Diagrama de información** 
 
-Se muestra el flujo de la información a traves de la aplicación desde que se envía el request, pasando por el componente de mensajería hasta la descarga del archivo con formato nuevo. 
+Se muestra el flujo de la información a traves de la aplicación desde que se envía el request, pasando por el balanceador de carga y por el  componente de mensajería  (pub/sub) hasta la descarga del archivo con formato nuevo. 
 
-![informacion informacion](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/ea5331d7-77d4-418f-ba95-000bf665a3ba)
+![informacion informacion](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/55aa60b3-25e5-4c48-a1b2-f60e698d29f3)
 
 
 **Vista de despliegue Modelo de despligue**
