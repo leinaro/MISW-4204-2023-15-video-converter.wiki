@@ -36,6 +36,3 @@ Se muestra el flujo de la información a traves de la aplicación desde que se e
 
 ![Diagrama de despliegue](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/23e09f52-f63c-4eb8-b6cd-ac4f0ab4c43f)
 
-
-
-<img width="1246" alt="Screenshot 2023-10-21 at 12 01 24 PM" src="https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/8811999/fc4fd482-564f-4833-bee6-0acf0f5ddb2f">
