@@ -53,6 +53,10 @@ Por tal motivo creamos una nueva instancia de Aws y configuramos K6 para que env
   
 Al lanzar las pruebas con las 6 maquinas de Aws pudimos superar el rango del 70% de uso de CPU  y se crearon las instancias de compute engine.
  
+![image](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/53f3aaaf-6b54-4154-8c78-5cf5ea74b9df)
+
+![image](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/abe42c84-f87c-43b4-86f5-7a1194836359)
+
 
 
 
