@@ -54,7 +54,7 @@ A continuación daremos respuesta a algunas de las preguntas planteadas en el pl
 
 pudimos comprobar que el sistema soporta al menos 35 usuarios concurrentes enviando un total de 3500 peticiones de login + upload de video de 7 MB en condiciones normales de operación, es decir sin superar el 70% de uso de CPU del grupo de instancias.
 
-Solo al agregar 20 mil usuaros concurrentes enviando 60 mil peticiones de login logramos que se crearan las nuevas insatncias de compute engine en el grupo de instancias.
+Solo al agregar 20 mil usuaros concurrentes enviando 60 mil peticiones de login logramos que se crearan las nuevas instancias de compute engine en el grupo de instancias.
  
 
 ### 8) Determinar el promedio de tiempo de respuesta del componente API al subir archivos cuando sistema esta en operación normal en diferentes infraestructuras.
