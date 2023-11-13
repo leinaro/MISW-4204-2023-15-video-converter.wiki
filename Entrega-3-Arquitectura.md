@@ -15,7 +15,7 @@ Este diagrama de contexto presenta un sistema único y un actor que interactúa 
 Se observan los componentes principales de la aplicación, Api,converter_worker, el componente de mensajeria (pub/sub) y la base de datos cloud SQL.
 tambien se muestran los conectores síncronos para las peticiones rest y asíncronos para el envío de mensajes a pub/sub.
 
-![Diagrama Componentes](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/298c7ba5-5f7a-46a9-a53c-13918b0cbcc4)
+![Diagrama Componentes](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/5c1e39a4-51c7-46e2-8bf3-c7c9e87294bb)
 
 
 **Vista de concurrencia Diagrama de concurrencia**
@@ -23,13 +23,15 @@ tambien se muestran los conectores síncronos para las peticiones rest y asíncr
 se muestran los procesos necesarios para completar el flujo de convertir archivos de un formato a otro.
 es importante resaltar que el componente **converter_worker** (process group) es el que tendrá la carga de trabajo mas grande y del que se podrían crear varias instancias. 
 
-![Diagrama Concurrencia](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/c3c7104a-5f20-46f6-b8e1-676fbba05fdd)
+
+![Diagrama Concurrencia](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/596aabac-cdcf-48ae-805f-46207cf4a56d)
 
 **Vista información Diagrama de información** 
 
 Se muestra el flujo de la información a traves de la aplicación desde que se envía el request, pasando por el balanceador de carga y por el  componente de mensajería  (pub/sub) hasta la descarga del archivo con formato nuevo. 
 
-![informacion informacion](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/55aa60b3-25e5-4c48-a1b2-f60e698d29f3)
+
+![informacion informacion](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/eef9a57a-7f83-411b-a01d-b4e3d537e608)
 
 
 **Vista de despliegue Modelo de despligue**
