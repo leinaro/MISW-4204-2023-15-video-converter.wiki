@@ -60,6 +60,7 @@ Git flow
 - [Entrega 2  - Análisis de las Resultados](https://github.com/leinaro/MISW-4204-2023-15-video-converter/wiki/Entrega-2--An%C3%A1lisis-de-resultados-GCP-nube-p%C3%BAblica-(Semana-3))
 
  ## Entrega 3  (semana 5)
+- [Entrega 3 - Arquitectura](https://github.com/leinaro/MISW-4204-2023-15-video-converter/wiki/Entrega-3-Arquitectura)
 - [Entrega 3 - Video sustentación](https://uniandes-my.sharepoint.com/personal/ia_rojas2_uniandes_edu_co/_layouts/15/stream.aspx?id=%2Fpersonal%2Fia%5Frojas2%5Funiandes%5Fedu%5Fco%2FDocuments%2FCloud%2Fentrega%205%2Emp4&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0RpcmVjdCJ9fQ&ga=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview)
 - [Entrega 3 - Configuracion ambiente GCP](https://github.com/leinaro/MISW-4204-2023-15-video-converter/wiki/Entrega-3-Configuracion-de-ambiente-Autoscaling)
 - [Entrega 3  - Análisis de las Resultados](https://github.com/leinaro/MISW-4204-2023-15-video-converter/wiki/Entrega-3-An%C3%A1lisis-de-Resultados)
