@@ -69,7 +69,7 @@ pudimos comprobar que el sistema soporta al menos 35 usuarios concurrentes envia
 Solo al agregar 20 mil usuaros concurrentes enviando 60 mil peticiones de login logramos que se crearan las nuevas instancias de compute engine en el grupo de instancias.
  
 
-### 8) Determinar el promedio de tiempo de respuesta del componente API al subir archivos cuando sistema esta en operación normal en diferentes infraestructuras.
+### 2) Determinar el promedio de tiempo de respuesta del componente API al subir archivos cuando sistema esta en operación normal en diferentes infraestructuras.
 
 En promedio los tiempos de respuesta del componente API (capa web) es de **455ms**
 
