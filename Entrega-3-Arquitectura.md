@@ -36,5 +36,5 @@ Se muestra el flujo de la información a traves de la aplicación desde que se e
 
 **Vista de despliegue Modelo de despligue**
 
-![Diagrama de despliegue](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/23e09f52-f63c-4eb8-b6cd-ac4f0ab4c43f)
+![Diagrama de despliegue](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/111260034/aa69c192-3ae6-416f-b36d-6754df5c41a3)
 
