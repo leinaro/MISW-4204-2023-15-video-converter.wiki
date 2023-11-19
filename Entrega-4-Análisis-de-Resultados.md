@@ -22,65 +22,59 @@ Se comprobó que se estaban creando las 3 instancias del worker cuando se supera
 |-|-|--|--|-|-|--|
 |1 usuario |10 iteraciones | login + video Upload|normal, latencia < 350 ms|normal - creando instancias|70%|normal - 1 activa 2 instacias en escalamiento|
 |1 usuario |10 iteraciones | login + video Upload|normal, latencia < 350 ms|normal 3 instancias|70%|normal - 3 instacias|
-|2 usuarios |10 iteraciones | login + video Upload|normal, latencia < 300 ms|degradado 3 instancias|70%|normal - 3 instacias|
 
 Como se muestra en la tabla, la capa batch se degrada muy rápido ya que las tareas relacionadas a la conversion de video utilizan altos recursos de CPU, 
 desde la primera ejecución de las pruebas se escaló el grupo de instancias del worker.
 
-resultados de K6
-todas las peticiones fueron procesadas.
-![Captura de pantalla 2023-11-19 094635](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/76a85b1f-f527-4288-af54-905e6c71a406)
+El siguiente gráfico muestra el tiempo de conversión en las primeras 2 iteraciones, la primnera hasta el archivo 10 en donde solo había 1 instancia y luego se crearon 2 instancias más debido a la configuración de escalamiento.
 
-esta imagen muestra el tiempo que le tomó a la capa batch convertir los archivos de la primera y segunda ejecución.
-![image](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/b2c77e58-717d-47b1-8f1b-21140b36a949)
+la segunda parte (archivos 11 al 20) se muestra que el rendimiento mejoró y el tiempo que se usó para coinvertir el formato disminuyó.
 
+![image](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/7e07c886-687b-402b-8fcb-32ec8ba6bda3)
 
-Por tal motivo creamos una nueva instancia de Aws y configuramos K6 para que enviara 60 mil peticiones con 20 mil usuarios concurrentes pero solo haciendo Login.
+procedimos a aumentar la cantidad de usuarios concurrentes y se obtuvieron los siguientes resultados.
 
-## Caso Especial
-|usuarios concurrentes | requests| typo request |capa web|Ajuste de escala Uso de CPU|estado del sistema |
-|-|-|--|--|-|--|
-|20000 usuarios | 60000 iteraciones|login|normal, latencia < 400 ms|70%|normal - 3 instancia| 
-  
-Al lanzar las pruebas con las 6 maquinas de Aws pudimos superar el rango del 70% de uso de CPU  y se crearon las instancias de compute engine.
- 
-![image](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/53f3aaaf-6b54-4154-8c78-5cf5ea74b9df)
+|usuarios concurrentes | requests| typo request |capa web|capa batch|Ajuste de escala Uso de CPU|estado del sistema |
+|-|-|--|--|-|-|--|
+|2 usuarios |10 iteraciones | login + video Upload|normal, latencia < 485.19 ms|degradado 3 instancias|70%|normal - 3 instacias|
 
-![image](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/abe42c84-f87c-43b4-86f5-7a1194836359)
+vemos en el log de K6 que todas las peticiones se enviaron a la capa web de manera satisfactoria.
+![image](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/af6db05b-9a8d-4aea-856c-427298fe425d)
 
+En la base de datos vemos que la capa batch se encuentra degradada ya que el procesamiento de los primeros archivos toma alrededor de 20 segundos pero luego se ven tiempos de 77, 91 y 230 segundos.
+![image](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/cb5c7c30-dbd4-4bf1-aede-e35c564a06c1)
 
+podemos concluir que la cantidad de archivos procesados aumentó en comparacion con el ejercicio de la entrega 2 
+[entrega 2](https://github.com/leinaro/MISW-4204-2023-15-video-converter/wiki/Entrega-2--An%C3%A1lisis-de-resultados-GCP-nube-p%C3%BAblica-(Semana-3)#6-determinar-la-cantidad-de-usuarios-concurrentes-que-puede-manejar-el-sistema-sin-degrarse-en-diferentes-infraestructuras) 
+ya que con 2 usuarios concurrentes y 3 iteraciones el sistema estaba completamente degradado y los tiempos de respuesta aumentaban de manera considerable.
+al tener un grupo de instancias se pudo lñlegar a tener 2 usuarios concurrentes con 10 iteraciones, si se modificara el tipo de máquina usada en el grupo de instancia del worker y se aumentara el limite máximo de instancias seguramente obtendríamos mejores resultados.
 
 
 A continuación daremos respuesta a algunas de las preguntas planteadas en el plan de pruebas 
 
-### 1) Determinar el usuarios concurrentes que puede manejar la capa web del sistema sin degrarse.
+### 1) Determinar el usuarios concurrentes que puede manejar la capa BATCH del sistema sin degrarse.
 
-pudimos comprobar que el sistema soporta al menos 35 usuarios concurrentes enviando un total de 3500 peticiones de login + upload de video de 7 MB en condiciones normales de operación, es decir sin superar el 70% de uso de CPU del grupo de instancias.
-
-Solo al agregar 20 mil usuaros concurrentes enviando 60 mil peticiones de login logramos que se crearan las nuevas instancias de compute engine en el grupo de instancias.
- 
+pudimos comprobar que el sistema soporta al menos 2 usuarios concurrentes enviando un total de 10 peticiones de convertir formato de video de 7 MB en condiciones normales de operación.
 
 ### 2) Determinar el promedio de tiempo de respuesta del componente API al subir archivos cuando sistema esta en operación normal en diferentes infraestructuras.
 
-En promedio los tiempos de respuesta del componente API (capa web) es de **455ms**
-
-
-### Tiempo promedio para terminar (bajar) instancias cuando el Uso de CPU disminuye.
-15 minutos
+En promedio los tiempos de respuesta del componente API (capa web) es de **485ms**
 
 ### SLI
 indicador de nivel de servicio (SLI)
 
 web: latencia, tiempo de respuesta de cada request menor a 500ms
+Batch: latencia, tiempo para convertir archivos menor a 60 segundos
 
 ### SLO
 objetivo de nivel de servicio (SLO)
 
 web: 98% de las peticiones debe responder en menos de 500 ms.
-
+Batch: 63 % de las tareas de conversion de archivos se realizan en menos de 60 segundos
+Batch: 76 % de las tareas de conversion de archivos se realizan en menos de 90 segundos
 
 ### SLA
 acuerdo de nivel de servicio (SLA)
 
-Esperamos poder describir algún SLA despues de las pruebas de escalamiento de la capa batch.
-
+Consideramos que con la configuracion actual (autoescalamiento de la capa batch de 1 a 3 instancias de compute Engine) podemos garantizar que el 53 % de las peticiones se completaràn en unb tiempo menor a 60 segundos.
+y que el 66% de las peticiones se completarán en menos de 90 segundos.
