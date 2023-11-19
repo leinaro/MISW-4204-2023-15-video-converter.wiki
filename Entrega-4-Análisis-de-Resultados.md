@@ -79,5 +79,5 @@ Batch: 76 % de las tareas de conversion de archivos se realizan en menos de 90 s
 ### SLA
 acuerdo de nivel de servicio (SLA)
 
-Consideramos que con la configuracion actual (autoescalamiento de la capa batch de 1 a 3 instancias de compute Engine) podemos garantizar que el 53 % de las peticiones se completaràn en unb tiempo menor a 60 segundos.
+Consideramos que con la configuracion actual (autoescalamiento de la capa batch de 1 a 3 instancias de compute Engine) podemos garantizar que el 53 % de las peticiones se completarán en un tiempo menor a 60 segundos.
 y que el 66% de las peticiones se completarán en menos de 90 segundos.
