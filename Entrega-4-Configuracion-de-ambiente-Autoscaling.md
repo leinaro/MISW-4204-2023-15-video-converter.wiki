@@ -1,4 +1,4 @@
-# Configuración de Autoescalado en GCP para capa batch
+# Configuración de Autoescalado en GCP para capa Batch
 
 Este documento detalla los pasos para configurar una plantilla de instancia en Google Cloud Platform (GCP), que será utilizada para autoescalado en un grupo de instancias gestionadas. La configuración base incluye una VM y Docker con la app del worker.
 
