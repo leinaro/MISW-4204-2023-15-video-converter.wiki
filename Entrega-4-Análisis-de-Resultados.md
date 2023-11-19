@@ -19,7 +19,7 @@ Se comprobó que se estaban creando las 3 instancias del worker cuando se supera
 
 |usuarios concurrentes | requests |capa web|Ajuste de escala Uso de CPU|estado del sistema |
 |-|-|--|-|--|
-|1 usuario |10 iteraciones |normal, latencia < 358.28ms|10%|normal - 3 instacias|
+|1 usuario |10 iteraciones |normal, latencia < 351.81ms|10%|normal - 3 instacias|
 
 ![Captura de pantalla 2023-11-19 094635](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/76a85b1f-f527-4288-af54-905e6c71a406)
 
