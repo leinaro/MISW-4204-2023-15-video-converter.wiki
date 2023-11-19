@@ -2,7 +2,7 @@
 
 Este documento fué construido a partir de la sesión registrada en el siguiente video:
 
-- [Entrega 4 - Video sustentación semana 6](https://uniandes-my.sharepoint.com/:v:/r/personal/ia_rojas2_uniandes_edu_co/Documents/Cloud/entrega%206.mp4?csf=1&web=1&e=6SdSzw&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZyIsInJlZmVycmFsQXBwUGxhdGZvcm0iOiJXZWIiLCJyZWZlcnJhbE1vZGUiOiJ2aWV3In19)
+- [Entrega 4 - Video sustentación semana 6](https://uniandes-my.sharepoint.com/:v:/g/personal/ia_rojas2_uniandes_edu_co/EWomYGDxgkpOg5I-izO5bekBAx2Xru4uz2PokLkQjxu3VQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0RpcmVjdCJ9fQ&e=ibaUII)
 
 
 Se realizaron diferentes ejecuciones de las pruebas,  la primera para determinar si realmente se estaban creando nuevas instancias de ComputeEngine
