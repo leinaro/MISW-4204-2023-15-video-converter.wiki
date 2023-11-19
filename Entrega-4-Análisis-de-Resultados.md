@@ -17,22 +17,20 @@ Altualmente enviamos diferentes configuraciones de usuarios concurrentes y tipos
 
 Se comprobó que se estaban creando las 3 instancias del worker cuando se superaba el 70% de uso de CPU
 
-|usuarios concurrentes | requests |capa web|Ajuste de escala Uso de CPU|estado del sistema |
-|-|-|--|-|--|
-|1 usuario |10 iteraciones |normal, latencia < 351.81ms|10%|normal - 3 instacias|
-
-![Captura de pantalla 2023-11-19 094635](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/76a85b1f-f527-4288-af54-905e6c71a406)
-
-
-### Prueba real autoescalamiento Rango de 70% de uso de CPU  par los dos grupos de instancias.
+### Prueba autoescalamiento capa Batch Rango de 70% de uso de CPU  par los dos grupos de instancias.
 |usuarios concurrentes | requests| typo request |capa web|capa batch|Ajuste de escala Uso de CPU|estado del sistema |
 |-|-|--|--|-|-|--|
 |1 usuario |10 iteraciones | login + video Upload|normal, latencia < 350 ms|normal - creando instancias|70%|normal - 1 activa 2 instacias en escalamiento|
 |1 usuario |10 iteraciones | login + video Upload|normal, latencia < 350 ms|normal 3 instancias|70%|normal - 3 instacias|
 |2 usuarios |10 iteraciones | login + video Upload|normal, latencia < 300 ms|degradado 3 instancias|70%|normal - 3 instacias|
 
-Como se muestra en la tabla, creamos 5 instancias de ec2 en aws y cada instancia soportaba un maximo de 7 usuarios concurrentes con 500 iteraciones 
-al ejecutar los test no se superaba el ajuste de escala configurado (Uso de CPU del 70%)
+Como se muestra en la tabla, la capa batch se degrada muy rápido ya que las tareas relacionadas a la conversion de video utilizan altos recursos de CPU 
+desde la primera ejecución de las pruebas se escaló el grupo de instancias del worker.
+
+resultados de K6
+todas las peticiones fueron procesadas.
+![Captura de pantalla 2023-11-19 094635](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/76a85b1f-f527-4288-af54-905e6c71a406)
+
 
 ![image](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/b2c77e58-717d-47b1-8f1b-21140b36a949)
 
