@@ -26,7 +26,7 @@ Se comprobó que se estaban creando las 3 instancias del worker cuando se supera
 Como se muestra en la tabla, la capa batch se degrada muy rápido ya que las tareas relacionadas a la conversion de video utilizan altos recursos de CPU, 
 desde la primera ejecución de las pruebas se escaló el grupo de instancias del worker.
 
-El siguiente gráfico muestra el tiempo de conversión en las primeras 2 iteraciones, la primnera hasta el archivo 10 en donde solo había 1 instancia y luego se crearon 2 instancias más debido a la configuración de escalamiento.
+El siguiente gráfico muestra el tiempo de conversión en las primeras 2 iteraciones, la primera hasta el archivo 10 en donde solo había 1 instancia y luego se crearon 2 instancias más debido a la configuración de escalamiento.
 
 la segunda parte (archivos 11 al 20) se muestra que el rendimiento mejoró y el tiempo que se usó para coinvertir el formato disminuyó.
 
