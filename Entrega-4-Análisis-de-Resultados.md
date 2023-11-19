@@ -28,7 +28,7 @@ desde la primera ejecución de las pruebas se escaló el grupo de instancias del
 
 El siguiente gráfico muestra el tiempo de conversión en las primeras 2 iteraciones, la primera hasta el archivo 10 en donde solo había 1 instancia y luego se crearon 2 instancias más debido a la configuración de escalamiento.
 
-la segunda parte (archivos 11 al 20) se muestra que el rendimiento mejoró y el tiempo que se usó para coinvertir el formato disminuyó.
+la segunda parte (archivos 11 al 20) se muestra que el rendimiento mejoró y el tiempo que se usó para coinvertir el formato disminuyó, esto debido a que las 3 instancias del worker ya se habían creado.
 
 ![image](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/7e07c886-687b-402b-8fcb-32ec8ba6bda3)
 
