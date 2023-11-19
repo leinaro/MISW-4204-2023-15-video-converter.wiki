@@ -64,13 +64,16 @@ En promedio los tiempos de respuesta del componente API (capa web) es de **485ms
 indicador de nivel de servicio (SLI)
 
 web: latencia, tiempo de respuesta de cada request menor a 500ms
+
 Batch: latencia, tiempo para convertir archivos menor a 60 segundos
 
 ### SLO
 objetivo de nivel de servicio (SLO)
 
 web: 98% de las peticiones debe responder en menos de 500 ms.
+
 Batch: 63 % de las tareas de conversion de archivos se realizan en menos de 60 segundos
+
 Batch: 76 % de las tareas de conversion de archivos se realizan en menos de 90 segundos
 
 ### SLA
