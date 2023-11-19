@@ -19,31 +19,23 @@ Se comprobó que se estaban creando las 3 instancias del worker cuando se supera
 
 |usuarios concurrentes | requests |capa web|Ajuste de escala Uso de CPU|estado del sistema |
 |-|-|--|-|--|
-|1 usuario |10 iteraciones |normal, latencia < 300.28ms|10%|normal - 1 instacia|
-|5 usuarios | 10 iteraciones|normal, latencia < 425.19ms|10%|normal - 2 instancias|  
-|5 usuarios | 100 iteraciones|normal, latencia < 425.19ms|10%|normal - 3 instancias| 
+|1 usuario |10 iteraciones |normal, latencia < 358.28ms|10%|normal - 3 instacias|
 
-2 instancias 10% de uso de CPU
-![image](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/871d98aa-5af4-4650-90bf-f411665e2450)
-
-3 instancias 10% de uso de CPU
-![image](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/27637709-8220-4280-b32c-ebbec3583b99)
+![Captura de pantalla 2023-11-19 094635](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/76a85b1f-f527-4288-af54-905e6c71a406)
 
 
-### Prueba real autoescalamiento Rango de 70% de uso de CPU 
-|usuarios concurrentes | requests| typo request |capa web|Ajuste de escala Uso de CPU|estado del sistema |
-|-|-|--|--|-|--|
-|1 usuario |2 iteraciones | login + video Upload|normal, latencia < 300 ms|70%|normal - 1 instacia|
-|5 usuarios | 10 iteraciones|login + video Upload|normal, latencia < 400 ms|70%|normal - 1 instancia|  
-|5 usuarios | 100 iteraciones|login + video Upload|normal, latencia < 400 ms|70%|normal - 1 instancia| 
-|7 usuarios | 500 iteraciones|login + video Upload|normal, latencia < 400 ms|70%|normal - 1 instancia| 
-|14 usuarios | 1000 iteraciones|login + video Upload|normal, latencia < 400 ms|70%|normal - 1 instancia| 
-|21 usuarios | 1500 iteraciones|login + video Upload|normal, latencia < 400 ms|70%|normal - 1 instancia| 
-|28 usuarios | 2000 iteraciones|login + video Upload|normal, latencia < 400 ms|70%|normal - 1 instancia| 
-|35 usuarios | 3500 iteraciones|login + video Upload|normal, latencia < 400 ms|70%|normal - 1 instancia| 
+### Prueba real autoescalamiento Rango de 70% de uso de CPU  par los dos grupos de instancias.
+|usuarios concurrentes | requests| typo request |capa web|capa batch|Ajuste de escala Uso de CPU|estado del sistema |
+|-|-|--|--|-|-|--|
+|1 usuario |10 iteraciones | login + video Upload|normal, latencia < 350 ms|normal - creando instancias|70%|normal - 1 activa 2 instacias en escalamiento|
+|1 usuario |10 iteraciones | login + video Upload|normal, latencia < 350 ms|normal 3 instancias|70%|normal - 3 instacias|
+|2 usuarios |10 iteraciones | login + video Upload|normal, latencia < 300 ms|degradado 3 instancias|70%|normal - 3 instacias|
 
 Como se muestra en la tabla, creamos 5 instancias de ec2 en aws y cada instancia soportaba un maximo de 7 usuarios concurrentes con 500 iteraciones 
 al ejecutar los test no se superaba el ajuste de escala configurado (Uso de CPU del 70%)
+
+![image](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/b2c77e58-717d-47b1-8f1b-21140b36a949)
+
 
 Por tal motivo creamos una nueva instancia de Aws y configuramos K6 para que enviara 60 mil peticiones con 20 mil usuarios concurrentes pero solo haciendo Login.
 
