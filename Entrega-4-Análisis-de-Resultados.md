@@ -44,7 +44,7 @@ vemos en el log de K6 que todas las peticiones se enviaron a la capa web de mane
 En la base de datos vemos que la capa batch se encuentra degradada ya que el procesamiento de los primeros archivos toma alrededor de 20 segundos pero luego se ven tiempos de 77, 91 y 230 segundos.
 ![image](https://github.com/leinaro/MISW-4204-2023-15-video-converter/assets/123895702/cb5c7c30-dbd4-4bf1-aede-e35c564a06c1)
 
-podemos concluir que la cantidad de archivos procesados aumentó en comparacion con el ejercicio de la entrega 2 
+podemos concluir que la cantidad de archivos procesados aumentó en comparacion con el ejercicio de la 
 [entrega 2](https://github.com/leinaro/MISW-4204-2023-15-video-converter/wiki/Entrega-2--An%C3%A1lisis-de-resultados-GCP-nube-p%C3%BAblica-(Semana-3)#6-determinar-la-cantidad-de-usuarios-concurrentes-que-puede-manejar-el-sistema-sin-degrarse-en-diferentes-infraestructuras) 
 ya que con 2 usuarios concurrentes y 3 iteraciones el sistema estaba completamente degradado y los tiempos de respuesta aumentaban de manera considerable.
 al tener un grupo de instancias se pudo lñlegar a tener 2 usuarios concurrentes con 10 iteraciones, si se modificara el tipo de máquina usada en el grupo de instancia del worker y se aumentara el limite máximo de instancias seguramente obtendríamos mejores resultados.
