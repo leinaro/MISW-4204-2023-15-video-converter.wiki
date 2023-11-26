@@ -75,5 +75,5 @@ Git flow
  ## Entrega 5  (semana 7 - 8)
 - [Entrega 5 - Arquitectura](https://github.com/leinaro/MISW-4204-2023-15-video-converter/wiki/Entrega-5-Arquitectura)
 - [Entrega 5 - Video sustentación]()
-- [Entrega 5 - Configuracion ambiente GCP]()
-- [Entrega 5  - Análisis de las Resultados]()
+- [Entrega 5 - Configuracion ambiente GCP](https://github.com/leinaro/MISW-4204-2023-15-video-converter/wiki/Entrega-5-%E2%80%90-Configuracion-ambiente-GCP)
+- [Entrega 5  - Análisis de las Resultados](https://github.com/leinaro/MISW-4204-2023-15-video-converter/wiki/Entrega-5--%E2%80%90-An%C3%A1lisis-de-las-Resultados)
