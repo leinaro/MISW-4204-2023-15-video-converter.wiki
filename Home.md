@@ -71,3 +71,9 @@ Git flow
 - [Entrega 4 - Video sustentación](https://uniandes-my.sharepoint.com/:v:/g/personal/ia_rojas2_uniandes_edu_co/EWomYGDxgkpOg5I-izO5bekBAx2Xru4uz2PokLkQjxu3VQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0RpcmVjdCJ9fQ&e=ibaUII)
 - [Entrega 4 - Configuracion ambiente GCP](https://github.com/leinaro/MISW-4204-2023-15-video-converter/wiki/Entrega-4-Configuracion-de-ambiente-Autoscaling)
 - [Entrega 4  - Análisis de las Resultados](https://github.com/leinaro/MISW-4204-2023-15-video-converter/wiki/Entrega-4-An%C3%A1lisis-de-Resultados)
+
+ ## Entrega 5  (semana 7 - 8)
+- [Entrega 5 - Arquitectura](https://github.com/leinaro/MISW-4204-2023-15-video-converter/wiki/Entrega-5-Arquitectura)
+- [Entrega 5 - Video sustentación]()
+- [Entrega 5 - Configuracion ambiente GCP]()
+- [Entrega 5  - Análisis de las Resultados]()
