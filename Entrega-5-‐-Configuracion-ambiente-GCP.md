@@ -24,7 +24,7 @@ gcloud builds submit --tag gcr.io/PROJECT-ID/IMAGE
 ```
 
 ### 3. Desplegar el Contenedor en Cloud Run
-Tambien se peude desde la consola de GCP.
+Tambien se puede desde la consola de GCP.
 Para desplegar el contenedor en Cloud Run desde la terminal, ejecuta el siguiente comando:
 
 ```bash
