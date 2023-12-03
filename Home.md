@@ -77,3 +77,5 @@ Git flow
 - [Entrega 5 - Video sustentación](https://uniandes-my.sharepoint.com/:v:/g/personal/ia_rojas2_uniandes_edu_co/EUMJSXXfkKhNgBUYHP4FNagBrCO37-MP07Izo2eCKmx9cg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0RpcmVjdCJ9fQ&e=t6tmP3)
 - [Entrega 5 - Configuracion ambiente GCP](https://github.com/leinaro/MISW-4204-2023-15-video-converter/wiki/Entrega-5-%E2%80%90-Configuracion-ambiente-GCP)
 - [Entrega 5  - Análisis de las Resultados](https://github.com/leinaro/MISW-4204-2023-15-video-converter/wiki/Entrega-5--%E2%80%90-An%C3%A1lisis-de-las-Resultados)
+
+-[Entrega 5 - Release](https://github.com/leinaro/MISW-4204-2023-15-video-converter/releases/tag/semana-8)
